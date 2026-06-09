@@ -1,0 +1,601 @@
+
+<h2 class="sr-only">UM Smart Mobility App — full interactive mockup with phone home screen, route planner, and restricted flow simulator and management views</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);background:var(--color-background-tertiary);min-height:600px}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;padding:0 1rem;height:48px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:8px}
+.brand-icon{width:28px;height:28px;background:#0C2D6B;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.brand-sub{font-size:10px;color:var(--color-text-secondary)}
+.nav{display:flex;gap:1px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:2px;overflow-x:auto}
+.nav-btn{padding:4px 10px;font-size:11px;border:none;background:transparent;border-radius:6px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);white-space:nowrap;transition:all .12s}
+.nav-btn.on{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border:0.5px solid var(--color-border-tertiary)}
+.live-pip{display:flex;align-items:center;gap:5px;font-size:11px;color:#185FA5;background:#E6F1FB;border-radius:20px;padding:3px 9px;flex-shrink:0}
+.pip{width:5px;height:5px;background:#0C2D6B;border-radius:50%;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.content{padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.sec{display:none;flex-direction:column;gap:.75rem}
+.sec.on{display:flex}
+
+/* PHONE */
+.phone-layout{display:flex;gap:1.25rem;align-items:flex-start}
+.phone-col{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.phone{width:220px;background:var(--color-background-primary);border-radius:36px;border:2.5px solid #0C2D6B;overflow:hidden;box-shadow:0 0 0 6px #E6F1FB}
+.p-status{background:#0C2D6B;padding:8px 16px 5px;display:flex;justify-content:space-between;align-items:center}
+.p-time{font-size:11px;font-weight:500;color:#fff}
+.p-greeting{background:#0C2D6B;padding:8px 14px 10px;display:flex;justify-content:space-between;align-items:center}
+.g-sub{font-size:9px;color:#B5D4F4;margin-bottom:2px}
+.g-name{font-size:14px;font-weight:500;color:#fff}
+.p-body{padding:10px 11px;display:flex;flex-direction:column;gap:7px;background:var(--color-background-primary)}
+.pcard{background:var(--color-background-secondary);border-radius:10px;padding:8px 10px}
+.pcard-row{display:flex;align-items:center;gap:8px}
+.pc-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-dark{background:#0C2D6B}.ci-mid{background:#185FA5}
+.pc-title{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.pc-meta{font-size:9px;color:var(--color-text-secondary);margin-top:1px}
+.pc-val{font-size:17px;font-weight:500;color:#0C2D6B;line-height:1}
+.pc-unit{font-size:9px;color:#185FA5}
+.prog{height:3px;background:var(--color-background-primary);border-radius:2px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:2px;background:#0C2D6B}
+.modes{display:flex;justify-content:space-around;margin-top:8px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:3px}
+.mode-lbl{font-size:8px;color:var(--color-text-secondary)}
+.impact{background:#E6F1FB;border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.imp-block{display:flex;align-items:center;gap:6px;flex:1}
+.imp-lbl{font-size:8px;color:#185FA5;margin-bottom:2px}
+.imp-val{font-size:15px;font-weight:500;color:#0C2D6B}
+.imp-unit{font-size:9px;color:#185FA5;font-weight:400}
+.imp-div{width:1px;height:34px;background:#B5D4F4;flex-shrink:0}
+.p-nav{background:var(--color-background-secondary);display:flex;border-top:0.5px solid var(--color-border-tertiary);padding:7px 6px 9px}
+.pni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.pnl{font-size:8px;color:var(--color-text-secondary)}
+.pni.on .pnl{color:#0C2D6B}
+
+/* ROUTE PLANNER PHONE SCREEN */
+.phone-screen{display:none;flex-direction:column;flex:1}
+.phone-screen.on{display:flex}
+.p-header{background:#0C2D6B;padding:9px 13px 11px}
+.ph-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.ph-title{font-size:13px;font-weight:500;color:#fff}
+.ph-sub{font-size:9px;color:#B5D4F4}
+.ph-field{background:rgba(255,255,255,0.15);border-radius:8px;padding:5px 8px;margin-top:4px}
+.ph-field-lbl{font-size:8px;color:#B5D4F4;margin-bottom:1px}
+.ph-field-val{font-size:10px;color:#fff}
+.ro{background:var(--color-background-secondary);border-radius:8px;padding:8px 10px;margin-bottom:6px;border:0.5px solid var(--color-border-tertiary)}
+.ro.best{border-color:#0C2D6B}
+.rot{display:flex;justify-content:space-between;align-items:center}
+.rom{font-size:10px;font-weight:500;color:var(--color-text-primary)}
+.roti{font-size:11px;font-weight:500;color:#0C2D6B}
+.rod{font-size:9px;color:var(--color-text-secondary);margin-top:2px}
+.rtags{display:flex;gap:4px;margin-top:4px}
+.rpill{font-size:8px;padding:2px 6px;border-radius:10px;font-weight:500}
+.rp-blue{background:#E6F1FB;color:#0C2D6B}
+.rp-amber{background:#FAEEDA;color:#633806}
+.slbl{font-size:9px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:7px 0 3px}
+
+/* SHARED COMPONENTS */
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.ct{font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.tag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:500}
+.tg{background:#E6F1FB;color:#0C2D6B}
+.ta{background:#FAEEDA;color:#633806}
+.tr2{background:#FCEBEB;color:#501313}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.sl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.sv{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.su{font-size:11px;color:var(--color-text-secondary)}
+.sd{font-size:10px;color:#0C2D6B;margin-top:3px}
+.srow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:6px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dg{background:#0C2D6B}.da{background:#EF9F27}
+.ri{flex:1}
+.rn{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.rr{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.pb{height:4px;background:var(--color-background-tertiary);border-radius:2px;overflow:hidden;margin-top:5px}
+.pbi{height:100%;border-radius:2px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hub{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center}
+.hn2{font-size:10px;color:var(--color-text-secondary);margin-bottom:4px}
+.hv{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.ht{font-size:9px;color:var(--color-text-secondary)}
+.hb2{height:3px;background:var(--color-background-primary);border-radius:2px;overflow:hidden;margin-top:5px}
+.hbi{height:100%;border-radius:2px}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.slider-label{font-size:12px;color:var(--color-text-secondary);min-width:160px}
+.slider-val{font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:64px;text-align:right}
+.result-banner{background:#E6F1FB;border-radius:var(--border-radius-lg);padding:1rem 1.1rem;display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.rb-main{font-size:19px;font-weight:500;color:#0C2D6B}
+.rb-sub{font-size:11px;color:#185FA5;margin-top:2px}
+.rb-aside{text-align:center}
+.rb-aside-val{font-size:15px;font-weight:500;color:#0C2D6B}
+.rb-aside-lbl{font-size:10px;color:#185FA5}
+.faq-item{border-bottom:0.5px solid var(--color-border-tertiary);padding:.7rem 0}
+.faq-q{font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-a{font-size:12px;color:var(--color-text-secondary);margin-top:.4rem;line-height:1.6;display:none}
+.faq-a.open{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.6rem .8rem}
+.kn{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px}
+.kv{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.kt{font-size:9px;color:var(--color-text-secondary);margin-top:2px}
+.alert-row{display:flex;align-items:flex-start;gap:8px;padding:.5rem .6rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);margin-bottom:6px;background:var(--color-background-secondary)}
+.al-title{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.al-time{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.track-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.track-row:last-child{border-bottom:none}
+.tm2{flex:1;font-size:12px;color:var(--color-text-primary)}
+.tc2{font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:52px;text-align:right}
+.tgt{font-size:10px;color:var(--color-text-secondary);min-width:52px;text-align:right}
+.mini{display:flex;align-items:flex-end;gap:2px;height:20px}
+.mb2{width:6px;border-radius:1px 1px 0 0;background:#0C2D6B;opacity:.65}
+.form-group{display:flex;flex-direction:column;gap:4px;margin-bottom:.6rem}
+.form-label{font-size:12px;color:var(--color-text-secondary)}
+.btn-primary{background:#0C2D6B;color:#fff;border:none;border-radius:var(--border-radius-md);padding:8px 18px;font-size:13px;font-family:var(--font-sans);cursor:pointer;font-weight:500}
+.btn-primary:hover{background:#091F4A}
+.sim-result{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem;margin-top:.75rem}
+.sim-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem}
+.sim-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sim-row:last-child{border-bottom:none}
+.sim-metric{font-size:11px;color:var(--color-text-secondary)}
+.sim-val{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.sim-change{font-size:10px;padding:2px 7px;border-radius:20px}
+.sc-up{background:#E6F1FB;color:#0C2D6B}
+.sc-dn{background:#FAECE7;color:#4A1B0C}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.fb-note{font-size:11px;color:#0C2D6B;margin-top:4px;display:none}
+
+/* RIGHT PANEL */
+.right-panel{flex:1;display:flex;flex-direction:column;gap:.6rem}
+.fc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem}
+.fch{display:flex;align-items:center;gap:7px;margin-bottom:.4rem}
+.fcn{width:20px;height:20px;border-radius:50%;background:#E6F1FB;color:#0C2D6B;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fct{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.fcb{font-size:11px;color:var(--color-text-secondary);line-height:1.55}
+.ftags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.4rem}
+.ftag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.arow{display:flex;gap:6px;margin-top:.4rem;flex-wrap:wrap}
+.ai{background:var(--color-background-secondary);border-radius:8px;padding:5px 9px;font-size:10px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+
+/* RESTRICTED VIEW */
+.restricted-banner{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:var(--border-radius-lg);padding:1rem 1.1rem;display:flex;align-items:center;gap:12px}
+.rb-lock{width:36px;height:36px;background:#0C2D6B;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rb-title{font-size:13px;font-weight:500;color:#0C2D6B;margin-bottom:2px}
+.rb-desc{font-size:11px;color:#185FA5;line-height:1.5}
+.login-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.login-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+.login-field{display:flex;flex-direction:column;gap:4px;margin-bottom:.75rem}
+.login-lbl{font-size:12px;color:var(--color-text-secondary)}
+.login-row{display:flex;gap:8px;margin-top:.25rem}
+.role-btn{flex:1;padding:7px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);text-align:center;transition:all .12s}
+.role-btn.on{background:#E6F1FB;border-color:#0C2D6B;color:#0C2D6B;font-weight:500}
+.login-note{font-size:10px;color:var(--color-text-secondary);margin-top:.5rem}
+.locked-overlay{opacity:.35;pointer-events:none;user-select:none}
+</style>
+
+<div class="app">
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+    <div><div class="brand-name">UM Green Mobility</div><div class="brand-sub">Zero-Emission Campus Ecosystem</div></div>
+  </div>
+  <div class="nav" role="tablist">
+    <button class="nav-btn on" onclick="go('home',this)">Overview</button>
+    <button class="nav-btn" onclick="go('route',this)">Route planner</button>
+    <button class="nav-btn" onclick="go('shuttle',this)">EV Shuttles</button>
+    <button class="nav-btn" onclick="go('ebike',this)">E-Bikes</button>
+    <button class="nav-btn" onclick="go('carbon',this)">Carbon Calc</button>
+    <button class="nav-btn" onclick="go('feedback',this)">Feedback</button>
+    <button class="nav-btn" onclick="go('faq',this)">FAQ</button>
+    <button class="nav-btn" onclick="go('sim',this)">Flow Simulator</button>
+    <button class="nav-btn" onclick="go('mgmt',this)">Management</button>
+  </div>
+  <div class="live-pip"><div class="pip"></div>Live</div>
+</div>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+<div class="sec on" id="sec-home">
+  <div class="phone-layout">
+    <div class="phone-col">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);align-self:flex-start">App preview</div>
+      <div class="phone">
+        <div class="p-status">
+          <span class="p-time">9:14 AM</span>
+          <div style="display:flex;gap:4px;align-items:center">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><rect x="0" y="7" width="2.5" height="3" rx=".5" fill="#fff" opacity=".9"/><rect x="3.5" y="5" width="2.5" height="5" rx=".5" fill="#fff" opacity=".9"/><rect x="7" y="3" width="2.5" height="7" rx=".5" fill="#fff" opacity=".9"/><rect x="10.5" y="1" width="2.5" height="9" rx=".5" fill="#fff" opacity=".9"/></svg>
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><rect x="1" y="2" width="12" height="6" rx="1.5" stroke="#fff" stroke-width="1.2"/><rect x="13" y="3.5" width="2" height="3" rx=".5" fill="#fff"/><rect x="2" y="3" width="9" height="4" rx=".5" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="p-greeting">
+          <div><div class="g-sub">Good morning!</div><div class="g-name">Ahmad Naufal</div></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B5D4F4" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="p-body">
+          <div class="pcard">
+            <div class="pcard-row">
+              <div class="pc-icon ci-dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg></div>
+              <div style="flex:1"><div class="pc-title">EV Shuttle</div><div class="pc-meta">Next arrival</div></div>
+              <div style="text-align:right"><div class="pc-val">5 <span class="pc-unit">min</span></div></div>
+            </div>
+            <div class="prog"><div class="prog-fill" style="width:65%"></div></div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-row">
+              <div class="pc-icon ci-dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h-5l-1 5 4.5 2.5"/><path d="M8 6H6"/><path d="M15 6l3 6"/></svg></div>
+              <div style="flex:1"><div class="pc-title">E-Bike Sharing</div><div class="pc-meta">Bikes available</div></div>
+              <div style="text-align:right"><div class="pc-val">12</div><div style="font-size:8px;color:#185FA5">Battery 80%</div></div>
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-row" style="margin-bottom:8px">
+              <div class="pc-icon ci-mid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 17h4a2 2 0 0 0 2-2V9a2 2 0 0 1 2-2h8"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg></div>
+              <div class="pc-title">Plan your journey</div>
+            </div>
+            <div class="modes">
+              <div class="mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="1.8" stroke-linecap="round"><path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/><path d="M13.5 7l-2 5 2.5 2-1 4"/><path d="M10 7l-1 3 2 1"/></svg><div class="mode-lbl">Walk</div></div>
+              <div class="mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="1.8" stroke-linecap="round"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h-5l-1 5 4.5 2.5"/><path d="M8 6H6"/><path d="M15 6l3 6"/></svg><div class="mode-lbl">E-bike</div></div>
+              <div class="mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg><div class="mode-lbl">Shuttle</div></div>
+            </div>
+          </div>
+          <div class="impact">
+            <div class="imp-block">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              <div><div class="imp-lbl">CO₂ saved</div><div class="imp-val">18.6 <span class="imp-unit">kg</span></div></div>
+            </div>
+            <div class="imp-div"></div>
+            <div class="imp-block"><div><div class="imp-lbl">Green trips</div><div class="imp-val">24</div></div></div>
+          </div>
+        </div>
+        <div class="p-nav">
+          <div class="pni on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg><div class="pnl" style="color:#0C2D6B">Home</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="pnl">Map</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div class="pnl">Services</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div class="pnl">Activity</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="pnl">Profile</div></div>
+        </div>
+      </div>
+      <div style="font-size:9px;color:var(--color-text-secondary);text-align:center">Smart mobility app — home screen</div>
+    </div>
+    <div class="right-panel">
+      <div class="fc"><div class="fch"><div class="fcn">1</div><div class="fct">Home dashboard</div></div><div class="fcb">Personalised landing screen with next shuttle ETA, nearest e-bike hub, and push notifications. Integrates with UM student/staff SSO login.</div><div class="ftags"><span class="ftag">SSO login</span><span class="ftag">Push notifications</span><span class="ftag">Real-time ETA</span></div></div>
+      <div class="fc"><div class="fch"><div class="fcn">2</div><div class="fct">EV shuttle tracker</div></div><div class="fcb">Live GPS position per route, occupancy, next-stop ETA, and delay alerts. IoT telemetry via REST API refreshes every 15 seconds.</div><div class="ftags"><span class="ftag">GPS telemetry</span><span class="ftag">Delay alerts</span><span class="ftag">Occupancy</span></div></div>
+      <div class="fc"><div class="fch"><div class="fcn">3</div><div class="fct">E-bike finder and unlock</div></div><div class="fcb">Hub list sorted by walking distance with live bike count and battery level. QR scan or UM ID tap sends a signed unlock command to the smart lock.</div><div class="ftags"><span class="ftag">QR unlock</span><span class="ftag">Hub proximity</span><span class="ftag">Battery display</span></div></div>
+      <div class="fc"><div class="fch"><div class="fcn">4</div><div class="fct">Multimodal route planner</div></div><div class="fcb">Compares EV shuttle, e-bike, and walking options for any campus origin-destination pair. Shows CO₂ saving per option vs a private car trip of the same distance.</div><div class="ftags"><span class="ftag">Origin-destination</span><span class="ftag">CO₂ comparison</span><span class="ftag">Multimodal</span></div></div>
+      <div class="fc"><div class="fch"><div class="fcn">5</div><div class="fct">Personal carbon tracker</div></div><div class="fcb">Cumulative CO₂ saved per user in kg, tree equivalents, and green km. Monthly trip log and UM Green Credits redeemable at campus retail.</div><div class="ftags"><span class="ftag">Trip history</span><span class="ftag">Green Credits</span><span class="ftag">CO₂ per trip</span></div></div>
+      <div class="fc"><div class="fch"><div class="fcn">6</div><div class="fct">Fault reporting</div></div><div class="fcb">Geolocated fault submission for e-bikes, hubs, shuttles, and chargers. Each submission creates a PMIS ticket with reference number and 24-hour SLA.</div><div class="ftags"><span class="ftag">PMIS integration</span><span class="ftag">Ticket tracking</span><span class="ftag">SLA 24h</span></div></div>
+      <div class="fc">
+        <div class="fch"><div style="width:20px;height:20px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="fct">Technical architecture</div></div>
+        <div class="fcb">Backend data flows connecting the app to physical infrastructure and the PMIS layer.</div>
+        <div class="arow">
+          <div class="ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>React Native</div>
+          <div class="ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Firebase</div>
+          <div class="ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>REST API</div>
+          <div class="ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>UM SSO</div>
+          <div class="ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>PDPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROUTE PLANNER -->
+<div class="sec" id="sec-route">
+  <div class="phone-layout">
+    <div class="phone-col">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);align-self:flex-start">App preview</div>
+      <div class="phone">
+        <div class="p-status">
+          <span class="p-time">9:14 AM</span>
+          <div style="display:flex;gap:4px;align-items:center">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><rect x="0" y="7" width="2.5" height="3" rx=".5" fill="#fff" opacity=".9"/><rect x="3.5" y="5" width="2.5" height="5" rx=".5" fill="#fff" opacity=".9"/><rect x="7" y="3" width="2.5" height="7" rx=".5" fill="#fff" opacity=".9"/><rect x="10.5" y="1" width="2.5" height="9" rx=".5" fill="#fff" opacity=".9"/></svg>
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><rect x="1" y="2" width="12" height="6" rx="1.5" stroke="#fff" stroke-width="1.2"/><rect x="13" y="3.5" width="2" height="3" rx=".5" fill="#fff"/><rect x="2" y="3" width="9" height="4" rx=".5" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="p-header">
+          <div class="ph-row"><div class="ph-title">Route planner</div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B5D4F4" stroke-width="1.8" stroke-linecap="round"><path d="M3 17h4a2 2 0 0 0 2-2V9a2 2 0 0 1 2-2h8"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg></div>
+          <div class="ph-field"><div class="ph-field-lbl">From</div><div class="ph-field-val">KK1 Residential College</div></div>
+          <div class="ph-field" style="margin-top:3px"><div class="ph-field-lbl">To</div><div class="ph-field-val">Faculty of Engineering</div></div>
+        </div>
+        <div class="p-body">
+          <div class="slbl">Recommended options</div>
+          <div class="ro best">
+            <div class="rot">
+              <div class="rom"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;margin-right:3px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>Shuttle A + walk</div>
+              <div class="roti">8 min</div>
+            </div>
+            <div class="rod">SH-01 departs 3 min · 5 min walk</div>
+            <div class="rtags"><span class="rpill rp-blue">Fastest</span><span class="rpill rp-blue">Greenest</span></div>
+          </div>
+          <div class="ro">
+            <div class="rot">
+              <div class="rom"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;margin-right:3px"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h-5l-1 5 4.5 2.5"/><path d="M15 6l3 6"/></svg>E-bike</div>
+              <div class="roti">12 min</div>
+            </div>
+            <div class="rod">KK1 hub · 950m via Lingkungan Budi</div>
+            <div class="rtags"><span class="rpill rp-amber">Low effort</span></div>
+          </div>
+          <div class="ro">
+            <div class="rot">
+              <div class="rom"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;margin-right:3px"><path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/><path d="M13.5 7l-2 5 2.5 2-1 4"/><path d="M10 7l-1 3 2 1"/></svg>Walk</div>
+              <div class="roti">18 min</div>
+            </div>
+            <div class="rod">Shaded walkway · 1.1km</div>
+            <div class="rtags"><span class="rpill rp-amber">No vehicle needed</span></div>
+          </div>
+          <div style="background:#E6F1FB;border-radius:8px;padding:5px 8px;font-size:9px;color:#185FA5">All options save 0.20–0.63 kg CO₂ vs private car</div>
+        </div>
+        <div class="p-nav">
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg><div class="pnl">Home</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="pnl">Map</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div class="pnl">Services</div></div>
+          <div class="pni on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><path d="M3 17h4a2 2 0 0 0 2-2V9a2 2 0 0 1 2-2h8"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg><div class="pnl" style="color:#0C2D6B">Route</div></div>
+          <div class="pni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="pnl">Profile</div></div>
+        </div>
+      </div>
+      <div style="font-size:9px;color:var(--color-text-secondary);text-align:center">Smart mobility app — route planner</div>
+    </div>
+    <div class="right-panel">
+      <div class="card">
+        <div class="ch"><div class="ct"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M3 17h4a2 2 0 0 0 2-2V9a2 2 0 0 1 2-2h8"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg> Multimodal route planner</div><span class="tag tg">Live data</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:.75rem">
+          <div style="flex:1"><div class="form-label">From</div><select style="width:100%;margin-top:3px"><option>KK1 Residential College</option><option>KK3 Residential College</option><option>Faculty of Engineering</option><option>Main Library</option><option>Admin Hub</option><option>KL Gate</option><option>PJ Gate</option><option>Varsity Lake</option><option>UM Health Zone</option><option>DTC</option></select></div>
+          <div style="flex:1"><div class="form-label">To</div><select style="width:100%;margin-top:3px"><option>Faculty of Engineering</option><option>Main Library</option><option>Admin Hub</option><option>KL Gate</option><option>KK1 Residential College</option><option>KK3 Residential College</option><option>PJ Gate</option><option>Varsity Lake</option><option>UM Health Zone</option><option>DTC</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:.75rem">
+          <div style="flex:1"><div class="form-label">Depart</div><select style="width:100%;margin-top:3px"><option>Now</option><option>In 15 min</option><option>In 30 min</option><option>Custom time</option></select></div>
+          <div style="flex:1"><div class="form-label">Preference</div><select style="width:100%;margin-top:3px"><option>Fastest</option><option>Greenest</option><option>Least effort</option><option>No shuttle</option></select></div>
+        </div>
+        <button class="btn-primary" style="width:100%">Find routes</button>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Route options</div><span class="tag tg">3 options found</span></div>
+        <div class="srow" style="border:0.5px solid #0C2D6B;background:#E6F1FB">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>
+          <div class="ri"><div class="rn" style="color:#0C2D6B">EV Shuttle A + walk — 8 min</div><div class="rr">SH-01 departs in 3 min · 5 min walk · saves 0.63 kg CO₂</div><div class="pb"><div class="pbi" style="width:90%;background:#0C2D6B"></div></div></div>
+          <span class="tag tg">Recommended</span>
+        </div>
+        <div class="srow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h-5l-1 5 4.5 2.5"/><path d="M15 6l3 6"/></svg>
+          <div class="ri"><div class="rn">E-bike — 12 min</div><div class="rr">Pick up KK1 hub · 950m · saves 0.40 kg CO₂</div><div class="pb"><div class="pbi" style="width:60%;background:#0C2D6B"></div></div></div>
+          <span class="tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">Option 2</span>
+        </div>
+        <div class="srow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"><path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/><path d="M13.5 7l-2 5 2.5 2-1 4"/><path d="M10 7l-1 3 2 1"/></svg>
+          <div class="ri"><div class="rn">Walk via covered path — 18 min</div><div class="rr">Shaded walkway · 1.1km · saves 0.20 kg CO₂</div><div class="pb"><div class="pbi" style="width:35%;background:#0C2D6B"></div></div></div>
+          <span class="tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">Option 3</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">CO₂ comparison</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="sc" style="text-align:center"><div class="sl">Private car</div><div class="sv" style="color:#E24B4A">+3.0<span class="su"> kg</span></div><div style="font-size:9px;color:var(--color-text-secondary)">for 14km round trip</div></div>
+          <div class="sc" style="text-align:center"><div class="sl">EV shuttle</div><div class="sv" style="color:#0C2D6B">0.0<span class="su"> kg</span></div><div style="font-size:9px;color:var(--color-text-secondary)">zero direct emission</div></div>
+          <div class="sc" style="text-align:center"><div class="sl">You save</div><div class="sv" style="color:#1D9E75">0.63<span class="su"> kg</span></div><div style="font-size:9px;color:var(--color-text-secondary)">per one-way trip</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EV SHUTTLES -->
+<div class="sec" id="sec-shuttle">
+  <div class="sg">
+    <div class="sc"><div class="sl">Fleet active</div><div class="sv">6 <span class="su">/ 8</span></div><div class="sd">2 charging</div></div>
+    <div class="sc"><div class="sl">On-time rate</div><div class="sv">91<span class="su">%</span></div><div class="sd">Target: 90%</div></div>
+    <div class="sc"><div class="sl">Avg battery</div><div class="sv">74<span class="su">%</span></div><div class="sd">Recharge at 20%</div></div>
+    <div class="sc"><div class="sl">Passengers today</div><div class="sv">1,203</div><div class="sd">+8% vs Mon</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Live fleet tracker</div><span class="tag tg">GPS · 30s refresh</span></div>
+    <div id="fleet-list"></div>
+  </div>
+</div>
+
+<!-- E-BIKES -->
+<div class="sec" id="sec-ebike">
+  <div class="sg">
+    <div class="sc"><div class="sl">Available</div><div class="sv">47 <span class="su">/ 60</span></div><div class="sd">78%</div></div>
+    <div class="sc"><div class="sl">In use</div><div class="sv">13</div><div class="sd">Across 6 hubs</div></div>
+    <div class="sc"><div class="sl">Avg battery</div><div class="sv">68<span class="su">%</span></div><div class="sd">Good</div></div>
+    <div class="sc"><div class="sl">Trips today</div><div class="sv">644</div><div class="sd">+22% vs Mon</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Hub availability</div><span class="tag tg">9 hubs</span></div>
+    <div class="hub-grid">
+      <div class="hub"><div class="hn2">KK1 College</div><div class="hv">6</div><div class="ht">of 8 · 75%</div><div class="hb2"><div class="hbi" style="width:75%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">Fac. Engineering</div><div class="hv">4</div><div class="ht">of 8 · 50%</div><div class="hb2"><div class="hbi" style="width:50%;background:#EF9F27"></div></div></div>
+      <div class="hub"><div class="hn2">Main Library</div><div class="hv">7</div><div class="ht">of 8 · 88%</div><div class="hb2"><div class="hbi" style="width:88%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">KL Gate</div><div class="hv">5</div><div class="ht">of 6 · 83%</div><div class="hb2"><div class="hbi" style="width:83%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">PJ Gate</div><div class="hv">4</div><div class="ht">of 6 · 67%</div><div class="hb2"><div class="hbi" style="width:67%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">Admin Hub</div><div class="hv">5</div><div class="ht">of 6 · 83%</div><div class="hb2"><div class="hbi" style="width:83%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">Varsity Lake</div><div class="hv">3</div><div class="ht">of 6 · 50%</div><div class="hb2"><div class="hbi" style="width:50%;background:#EF9F27"></div></div></div>
+      <div class="hub"><div class="hn2">UM Health</div><div class="hv">6</div><div class="ht">of 6 · 100%</div><div class="hb2"><div class="hbi" style="width:100%;background:#0C2D6B"></div></div></div>
+      <div class="hub"><div class="hn2">DTC</div><div class="hv">7</div><div class="ht">of 6 · 100%</div><div class="hb2"><div class="hbi" style="width:100%;background:#0C2D6B"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARBON CALC -->
+<div class="sec" id="sec-carbon">
+  <div class="card">
+    <div class="ch"><div class="ct">Personal carbon savings calculator</div></div>
+    <div class="slider-row"><div class="slider-label">Daily EV shuttle trips</div><input type="range" min="0" max="30" value="10" step="1" id="c-sh" style="flex:1" oninput="calcCarbon()"><div class="slider-val" id="co-sh">10</div></div>
+    <div class="slider-row"><div class="slider-label">Daily e-bike trips</div><input type="range" min="0" max="20" value="5" step="1" id="c-eb" style="flex:1" oninput="calcCarbon()"><div class="slider-val" id="co-eb">5</div></div>
+    <div class="slider-row"><div class="slider-label">Avg trip distance (km)</div><input type="range" min="0.5" max="10" value="3" step="0.5" id="c-d" style="flex:1" oninput="calcCarbon()"><div class="slider-val" id="co-d">3.0 km</div></div>
+    <div class="slider-row"><div class="slider-label">Days using system / year</div><input type="range" min="50" max="250" value="200" step="10" id="c-dy" style="flex:1" oninput="calcCarbon()"><div class="slider-val" id="co-dy">200</div></div>
+    <div class="result-banner">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <div style="flex:1"><div class="rb-main" id="c-result">780 kg CO₂ saved / year</div><div class="rb-sub">vs private car at 0.21 kg CO₂/km (Malaysian average)</div></div>
+      <div class="rb-aside"><div class="rb-aside-val" id="c-trees">39</div><div class="rb-aside-lbl">trees equivalent</div></div>
+      <div class="rb-aside"><div class="rb-aside-val" id="c-km">3,714 km</div><div class="rb-aside-lbl">green km / year</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK -->
+<div class="sec" id="sec-feedback">
+  <div class="card">
+    <div class="ch"><div class="ct">Commuter feedback form</div><span class="tag tg">Anonymous</span></div>
+    <div class="form-group"><div class="form-label">User type</div><select style="width:100%"><option>Student</option><option>Academic staff</option><option>Administrative staff</option><option>Visitor</option></select></div>
+    <div class="form-group"><div class="form-label">Service used today</div><select style="width:100%"><option>EV shuttle (Route A)</option><option>EV shuttle (Route B)</option><option>EV shuttle (Route C)</option><option>E-bike sharing</option><option>Multiple services</option></select></div>
+    <div class="form-group"><div class="form-label">Satisfaction</div>
+      <div style="display:flex;gap:6px;margin-top:4px">
+        <button onclick="setRating(1)" style="font-size:20px;border:none;background:none;cursor:pointer;color:var(--color-text-secondary)">★</button>
+        <button onclick="setRating(2)" style="font-size:20px;border:none;background:none;cursor:pointer;color:var(--color-text-secondary)">★</button>
+        <button onclick="setRating(3)" style="font-size:20px;border:none;background:none;cursor:pointer;color:var(--color-text-secondary)">★</button>
+        <button onclick="setRating(4)" style="font-size:20px;border:none;background:none;cursor:pointer;color:#EF9F27">★</button>
+        <button onclick="setRating(5)" style="font-size:20px;border:none;background:none;cursor:pointer;color:var(--color-text-secondary)">★</button>
+        <span style="font-size:12px;color:var(--color-text-secondary);align-self:center" id="rating-lbl">4 / 5</span>
+      </div>
+    </div>
+    <div class="form-group"><div class="form-label">What worked well?</div><textarea rows="2" style="width:100%;font-family:var(--font-sans);font-size:13px" placeholder="e.g. shuttle was on time, e-bike battery was good..."></textarea></div>
+    <div class="form-group"><div class="form-label">What needs improvement?</div><textarea rows="2" style="width:100%;font-family:var(--font-sans);font-size:13px" placeholder="e.g. hub at Engineering was empty during peak hours..."></textarea></div>
+    <div class="form-group"><div class="form-label">Report a fault (optional)</div><input type="text" placeholder="e.g. SH-04 door issue · Hub KK1 charger offline" style="width:100%"></div>
+    <button class="btn-primary" onclick="submitFeedback()">Submit feedback</button>
+    <div class="fb-note" id="fb-thanks"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2.5" stroke-linecap="round" style="vertical-align:middle;margin-right:3px"><path d="M20 6 9 17l-5-5"/></svg> Thank you — your feedback feeds into the PMIS sprint backlog.</div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec" id="sec-faq">
+  <div class="card">
+    <div class="ch"><div class="ct">Frequently asked questions</div></div>
+    <div id="faq-list"></div>
+  </div>
+</div>
+
+<!-- FLOW SIMULATOR — RESTRICTED -->
+<div class="sec" id="sec-sim">
+  <div class="restricted-banner">
+    <div class="rb-lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div><div class="rb-title">Restricted access — management only</div><div class="rb-desc">The commuter flow simulator is available to UM management and authorised PMIS users only. Sign in with your staff credentials to access this module.</div></div>
+  </div>
+  <div class="login-card">
+    <div class="login-title">Sign in to access flow simulator</div>
+    <div class="login-field"><div class="form-label">Staff / management ID</div><input type="text" placeholder="e.g. UM-MGMT-0042" style="width:100%;margin-top:3px"></div>
+    <div class="login-field"><div class="form-label">Password</div><input type="password" placeholder="••••••••" style="width:100%;margin-top:3px"></div>
+    <div class="login-field">
+      <div class="form-label">Access role</div>
+      <div class="login-row">
+        <button class="role-btn on" onclick="selectRole(this)">UM Management</button>
+        <button class="role-btn" onclick="selectRole(this)">PMIS Admin</button>
+        <button class="role-btn" onclick="selectRole(this)">Transport Officer</button>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="unlockSim()">Sign in</button>
+    <div class="login-note">Access is logged and audited. Unauthorised use is subject to UM IT security policy.</div>
+  </div>
+  <div id="sim-content" style="display:none;flex-direction:column;gap:.75rem">
+    <div class="card" style="background:#E6F1FB;border-color:#B5D4F4">
+      <div style="font-size:12px;font-weight:500;color:#0C2D6B;margin-bottom:2px">Flow simulator — management view</div>
+      <div style="font-size:11px;color:#185FA5">Signed in as: UM Management · Session logged</div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Commuter flow simulator</div><span class="tag ta">Management tool</span></div>
+      <div class="slider-row"><div class="slider-label">Daily campus population</div><input type="range" min="15000" max="35000" value="28000" step="500" id="s-pop" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-pop">28,000</div></div>
+      <div class="slider-row"><div class="slider-label">Shuttle frequency (min)</div><input type="range" min="5" max="30" value="15" step="1" id="s-freq" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-freq">15 min</div></div>
+      <div class="slider-row"><div class="slider-label">E-bike fleet size</div><input type="range" min="20" max="120" value="60" step="5" id="s-fleet" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-fleet">60 bikes</div></div>
+      <div class="slider-row"><div class="slider-label">Shuttle capacity (seats)</div><input type="range" min="12" max="40" value="24" step="2" id="s-cap" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-cap">24 seats</div></div>
+      <div class="slider-row"><div class="slider-label">Peak hour multiplier</div><input type="range" min="1.5" max="4" value="2.5" step="0.1" id="s-peak" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-peak">2.5×</div></div>
+      <div class="slider-row"><div class="slider-label">Green mode adoption rate</div><input type="range" min="10" max="80" value="35" step="1" id="s-adopt" style="flex:1" oninput="runSim()"><div class="slider-val" id="o-adopt">35%</div></div>
+      <div class="sim-result" id="sim-out"></div>
+      <div style="margin-top:.75rem;display:flex;gap:8px">
+        <button class="btn-primary" onclick="runSim()">Run simulation</button>
+        <button onclick="sendPrompt('Analyse these commuter flow simulation results and suggest optimisations for peak hours at UM campus ↗')" style="font-size:12px;padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)">Analyse with AI ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGEMENT — RESTRICTED -->
+<div class="sec" id="sec-mgmt">
+  <div class="restricted-banner">
+    <div class="rb-lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div><div class="rb-title">Restricted access — management only</div><div class="rb-desc">The PMIS management dashboard is available to UM management and authorised PMIS users only. Sign in with your staff credentials to access this module.</div></div>
+  </div>
+  <div class="login-card">
+    <div class="login-title">Sign in to access management dashboard</div>
+    <div class="login-field"><div class="form-label">Staff / management ID</div><input type="text" placeholder="e.g. UM-MGMT-0042" style="width:100%;margin-top:3px"></div>
+    <div class="login-field"><div class="form-label">Password</div><input type="password" placeholder="••••••••" style="width:100%;margin-top:3px"></div>
+    <div class="login-field">
+      <div class="form-label">Access role</div>
+      <div class="login-row">
+        <button class="role-btn on" onclick="selectRole(this)">UM Management</button>
+        <button class="role-btn" onclick="selectRole(this)">PMIS Admin</button>
+        <button class="role-btn" onclick="selectRole(this)">Transport Officer</button>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="unlockMgmt()">Sign in</button>
+    <div class="login-note">Access is logged and audited. Unauthorised use is subject to UM IT security policy.</div>
+  </div>
+  <div id="mgmt-content" style="display:none;flex-direction:column;gap:.75rem">
+    <div class="card" style="background:#E6F1FB;border-color:#B5D4F4">
+      <div style="font-size:12px;font-weight:500;color:#0C2D6B;margin-bottom:2px">Management view — PMIS dashboard</div>
+      <div style="font-size:11px;color:#185FA5">Signed in as: UM Management · Phase P4 pilot · Session logged</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kn">Schedule (SPI)</div><div class="kv" style="color:#0C2D6B">0.97</div><div class="kt">Target ≥ 0.90 ✓</div></div>
+      <div class="kpi"><div class="kn">Cost (CPI)</div><div class="kv" style="color:#0C2D6B">1.02</div><div class="kt">Target ≥ 0.95 ✓</div></div>
+      <div class="kpi"><div class="kn">Milestones</div><div class="kv">3 / 4</div><div class="kt">M4 due Month 12</div></div>
+      <div class="kpi"><div class="kn">Open risks</div><div class="kv" style="color:#BA7517">7</div><div class="kt">2 high · 5 medium</div></div>
+      <div class="kpi"><div class="kn">Budget used</div><div class="kv">68%</div><div class="kt">RM 8.2M / 12M</div></div>
+      <div class="kpi"><div class="kn">User satisfaction</div><div class="kv" style="color:#0C2D6B">4.1/5</div><div class="kt">Target ≥ 3.8 ✓</div></div>
+      <div class="kpi"><div class="kn">Private vehicle ↓</div><div class="kv">22%</div><div class="kt">Target 40% by M18</div></div>
+      <div class="kpi"><div class="kn">CO₂ reduced YTD</div><div class="kv" style="color:#0C2D6B">8.4 t</div><div class="kt">Target 6.8 t ✓</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div class="ct">Active alerts</div><span class="tag ta">3</span></div>
+        <div class="alert-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><div class="al-title">Hub redistribution — Fac. Engineering</div><div class="al-time">4 bikes only · 12 min ago</div></div></div>
+        <div class="alert-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><div class="al-title">SH-04 delay +3 min Route C</div><div class="al-time">PJ Gate traffic · 8 min ago</div></div></div>
+        <div class="alert-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C2D6B" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><div><div class="al-title">Solar charger 92% capacity</div><div class="al-time">Main Library hub · Now</div></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Sustainability KPIs</div></div>
+        <div class="track-row"><div class="tm2">CO₂ reduced today</div><div class="mini" id="m1"></div><div class="tc2">312 kg</div><div class="tgt">tgt 280</div></div>
+        <div class="track-row"><div class="tm2">Private vehicle ↓</div><div class="mini" id="m2"></div><div class="tc2">22%</div><div class="tgt">tgt 40%</div></div>
+        <div class="track-row"><div class="tm2">EV shuttle uptime</div><div class="mini" id="m3"></div><div class="tc2">96.4%</div><div class="tgt">tgt 95%</div></div>
+        <div class="track-row"><div class="tm2">E-bike availability</div><div class="mini" id="m4"></div><div class="tc2">78%</div><div class="tgt">tgt 80%</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+var fleet=[{id:'SH-01',route:'A',next:'Faculty of Engineering',pax:22,pct:62,status:'On time',sc:'tg'},{id:'SH-02',route:'A',next:'Main Library',pax:18,pct:81,status:'On time',sc:'tg'},{id:'SH-03',route:'B',next:'Admin Hub',pax:11,pct:47,status:'On time',sc:'tg'},{id:'SH-04',route:'C',next:'UM Health Zone',pax:9,pct:30,status:'+3 min delay',sc:'ta'},{id:'SH-05',route:'B',next:'DTC',pax:27,pct:91,status:'On time',sc:'tg'},{id:'SH-06',route:'A',next:'KK3 College',pax:14,pct:55,status:'On time',sc:'tg'},{id:'SH-07',route:'—',next:'Depot · charging',pax:0,pct:38,status:'Charging',sc:'ta'},{id:'SH-08',route:'—',next:'Depot · charging',pax:0,pct:15,status:'Charging',sc:'ta'}];
+
+function go(name,btn){document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on')});document.getElementById('sec-'+name).classList.add('on');if(btn){document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('on')});btn.classList.add('on')}}
+
+function buildFleet(){var el=document.getElementById('fleet-list');if(!el)return;el.innerHTML=fleet.map(function(v){var dc=v.pct<25?'dr':v.pct<50?'da':'dg';var bc=v.pct<50?'background:#EF9F27':'background:#0C2D6B';return'<div class="srow"><div class="dot '+dc+'"></div><div class="ri"><div class="rn">'+v.id+' · Route '+v.route+'</div><div class="rr">Next: '+v.next+(v.pax>0?' · '+v.pax+' passengers':'')+' </div><div class="pb"><div class="pbi" style="width:'+v.pct+'%;'+bc+'"></div></div></div><span class="tag '+v.sc+'">'+v.status+'</span></div>'}).join('')}
+
+function runSim(){var pop=parseInt(document.getElementById('s-pop').value);var freq=parseInt(document.getElementById('s-freq').value);var fl=parseInt(document.getElementById('s-fleet').value);var cap=parseInt(document.getElementById('s-cap').value);var peak=parseFloat(document.getElementById('s-peak').value);var adopt=parseInt(document.getElementById('s-adopt').value);document.getElementById('o-pop').textContent=pop.toLocaleString();document.getElementById('o-freq').textContent=freq+' min';document.getElementById('o-fleet').textContent=fl+' bikes';document.getElementById('o-cap').textContent=cap+' seats';document.getElementById('o-peak').textContent=parseFloat(peak).toFixed(1)+'×';document.getElementById('o-adopt').textContent=adopt+'%';var greenUsers=Math.round(pop*adopt/100);var sTrips=Math.round((60/freq)*cap*8*16);var bTrips=Math.round(fl*12);var total=Math.min(sTrips+bTrips,greenUsers*3);var peakD=Math.round(greenUsers*0.3*peak);var peakC=Math.round((60/freq)*cap*8);var over=peakD>peakC;var carR=Math.min(Math.round(adopt*0.78),75);var co2=Math.round(greenUsers*3.2*0.21);var en=Math.round(total*0.18);document.getElementById('sim-out').innerHTML='<div class="sim-title">Simulation results — '+pop.toLocaleString()+' commuters at '+adopt+'% green adoption</div><div class="sim-row"><div class="sim-metric">Daily green trip capacity</div><div class="sim-val">'+total.toLocaleString()+' trips</div></div><div class="sim-row"><div class="sim-metric">Peak hour demand</div><div style="display:flex;align-items:center;gap:6px"><div class="sim-val">'+peakD.toLocaleString()+'</div><span class="sim-change '+(over?'sc-dn':'sc-up')+'">'+(over?'Over capacity':'Within capacity')+'</span></div></div><div class="sim-row"><div class="sim-metric">Private vehicle reduction</div><div style="display:flex;align-items:center;gap:6px"><div class="sim-val">'+carR+'%</div><span class="sim-change '+(carR>=40?'sc-up':'sc-dn')+'">'+(carR>=40?'Target met':'Below 40% target')+'</span></div></div><div class="sim-row"><div class="sim-metric">CO₂ avoided per day</div><div class="sim-val">'+co2.toLocaleString()+' kg</div></div><div class="sim-row"><div class="sim-metric">Energy consumed per day</div><div class="sim-val">'+en.toLocaleString()+' kWh</div></div>'}
+
+function calcCarbon(){var sh=parseInt(document.getElementById('c-sh').value);var eb=parseInt(document.getElementById('c-eb').value);var d=parseFloat(document.getElementById('c-d').value);var dy=parseInt(document.getElementById('c-dy').value);document.getElementById('co-sh').textContent=sh;document.getElementById('co-eb').textContent=eb;document.getElementById('co-d').textContent=d.toFixed(1)+' km';document.getElementById('co-dy').textContent=dy;var km=(sh+eb)*d*dy;var saved=Math.round(km*0.21);var trees=Math.round(saved/20);document.getElementById('c-result').textContent=saved.toLocaleString()+' kg CO₂ saved / year';document.getElementById('c-trees').textContent=trees;document.getElementById('c-km').textContent=Math.round(km).toLocaleString()+' km'}
+
+function unlockSim(){var sc=document.getElementById('sim-content');sc.style.display='flex';sc.previousElementSibling.style.display='none';runSim()}
+
+function unlockMgmt(){var mc=document.getElementById('mgmt-content');mc.style.display='flex';mc.previousElementSibling.style.display='none';buildMini('m1',[210,240,265,280,295,300,312]);buildMini('m2',[8,10,14,16,18,20,22]);buildMini('m3',[93,95,96,97,96,97,96]);buildMini('m4',[70,74,76,75,78,77,78])}
+
+function selectRole(btn){btn.closest('.login-row').querySelectorAll('.role-btn').forEach(function(b){b.classList.remove('on')});btn.classList.add('on')}
+
+var faqs=[{q:'How do I unlock an e-bike?',a:'Download the UM Mobility app, log in with your UM student or staff ID, scan the QR code on the e-bike handlebar, and the smart lock releases automatically. First 30 minutes are free for UM-registered users.'},{q:'What are the EV shuttle operating hours?',a:'Shuttles run from 6:30am to 10:00pm Monday to Friday. Reduced service on weekends (8am–6pm). Higher frequency during peak hours 7–9am and 4–6pm.'},{q:'What happens if an e-bike has low battery?',a:'The app shows battery level before you unlock. The maintenance team redistributes and recharges bikes based on hub demand data, usually within 2 hours of a low-battery report.'},{q:'How is my carbon saving calculated?',a:'The app estimates CO₂ saved by comparing your green trip distance against the average Malaysian private car emission factor of 0.21 kg CO₂/km (MESTECC 2022).'},{q:'What if the shuttle is full during peak hours?',a:'The app shows real-time occupancy. If capacity is exceeded, the next shuttle ETA is displayed. Overcrowding feedback directly triggers scheduling adjustments in the next sprint cycle.'},{q:'Who manages the system and how do I report a problem?',a:'Wawasan Bumi Sdn. Bhd. is the appointed mobility integration operator. Fault reports via the app feed into the PMIS maintenance queue with a 24-hour SLA for critical faults.'}];
+
+function buildFAQ(){var el=document.getElementById('faq-list');if(!el)return;el.innerHTML=faqs.map(function(f,i){return'<div class="faq-item"><div class="faq-q" onclick="toggleFAQ('+i+',this)">'+f.q+' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="fi-'+i+'" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg></div><div class="faq-a" id="fa-'+i+'">'+f.a+'</div></div>'}).join('')}
+
+function toggleFAQ(i,el){var a=document.getElementById('fa-'+i);var ic=document.getElementById('fi-'+i);var open=a.classList.contains('open');document.querySelectorAll('.faq-a').forEach(function(x){x.classList.remove('open')});document.querySelectorAll('[id^="fi-"]').forEach(function(x){x.style.transform=''});if(!open){a.classList.add('open');ic.style.transform='rotate(180deg)'}}
+
+function setRating(n){document.querySelectorAll('#sec-feedback button[onclick^="setRating"]').forEach(function(b,i){b.style.color=i<n?'#EF9F27':'var(--color-text-secondary)'});document.getElementById('rating-lbl').textContent=n+' / 5'}
+
+function submitFeedback(){var t=document.getElementById('fb-thanks');t.style.display='block';setTimeout(function(){t.style.display='none'},4000)}
+
+function buildMini(id,vals){var el=document.getElementById(id);if(!el)return;var mx=Math.max.apply(null,vals);el.innerHTML=vals.map(function(v){var h=Math.max(3,Math.round((v/mx)*18));return'<div class="mb2" style="height:'+h+'px"></div>'}).join('')}
+
+buildFleet();calcCarbon();buildFAQ();
+</script>
